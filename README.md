@@ -26,6 +26,22 @@ python3 depends_on_health.py compose.yaml
 
 Exit code is `1` when any finding is reported, `0` otherwise.
 
+## Example
+
+`fixtures/bad.yaml` triggers every rule:
+
+```
+fixtures/bad.yaml: DOH001 [api] 'cache' has no healthcheck but is awaited with service_healthy
+fixtures/bad.yaml: DOH003 [api] 'db' defines a healthcheck but depends_on does not wait for it
+fixtures/bad.yaml: DOH004 [api] healthcheck of 'legacy' is disabled
+fixtures/bad.yaml: DOH002 [api] depends_on 'queue' is not defined in services
+```
+
+## Limits
+
+Only a single file is read: `extends`, `include` and profiles are not
+resolved, and `${VAR}` interpolation is left as-is.
+
 ## Validate
 
 ```sh
