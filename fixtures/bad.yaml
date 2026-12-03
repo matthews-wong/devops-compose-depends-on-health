@@ -1,0 +1,21 @@
+services:
+  cache:
+    image: redis:7.4-alpine
+  db:
+    image: postgres:16.4-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+  legacy:
+    image: example/legacy:2.0
+    healthcheck:
+      disable: true
+  api:
+    image: ghcr.io/example/api:1.4.2
+    depends_on:
+      cache:
+        condition: service_healthy
+      db: {}
+      legacy:
+        condition: service_started
+      queue:
+        condition: service_started
